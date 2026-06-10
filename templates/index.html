@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ restaurant_name }} - Authentic Andhra Kunda Biryani, KPHB</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Savor the authentic taste of Andhra Style Kunda Biryani at Naidu Gari Kunda Biryani in KPHB, Hyderabad. Handcrafted in clay pots for rich, traditional flavors. Book a table or order now!">
+    <meta name="keywords" content="Kunda Biryani, Andhra Biryani, Clay Pot Biryani, Naidu Gari Biryani, Hyderabad Biryani, KPHB restaurants, Andhra Food Hyderabad, Bahubali Thali">
+    <meta name="author" content="Naidu Gari Kunda Biryani">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://naidugarikundabiryani-kphb.com/">
+    <meta property="og:title" content="Naidu Gari Kunda Biryani - Authentic Andhra Clay Pot Biryani">
+    <meta property="og:description" content="Experience the authentic, rich flavor of Andhra Kunda Biryani cooked in traditional clay pots. Taste our signature Bahubali Thali and starters.">
+    <meta property="og:image" content="{{ url_for('static', filename='images/hero_biryani.png') }}">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Naidu Gari Kunda Biryani - KPHB Hyderabad">
+    <meta property="twitter:description" content="Experience traditional Andhra clay pot cooking in Kukatpally. Savor Kunda Biryani, chicken starters, and more in a family-friendly atmosphere.">
+    <meta property="twitter:image" content="{{ url_for('static', filename='images/hero_biryani.png') }}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Structured Data (JSON-LD) for Local SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "{{ restaurant_name }}",
+      "image": "{{ url_for('static', filename='images/hero_biryani.png', _external=True) }}",
+      "telephone": "{{ phone_number }}",
+      "priceRange": "$$",
+      "menu": "{{ url_for('index', _external=True) }}#menu",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1st Floor, BSR Belleza, Above HDFC Bank, Near JNTU - Hitech City Road, Kukatpally Housing Board Colony",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "postalCode": "500072",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 17.5008,
+        "longitude": 78.3888
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:30",
+        "closes": "23:00"
+      },
+      "servesCuisine": [
+        "Andhra",
+        "Biryani",
+        "Indian"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header id="header" class="header">
+        <div class="container navbar-container">
+            <a href="#" class="logo">
+                <span class="gold-text">Naidu Gari</span> <span class="orange-text">Kunda Biryani</span>
+                <span class="logo-sub">{{ restaurant_subtitle }}</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About Us</a>
+                <a href="#menu" class="nav-link">Signature Dishes</a>
+                <a href="#experience" class="nav-link">Reviews</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#reservation" class="nav-link">Reserve Table</a>
+                <a href="#location" class="nav-link">Find Us</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#reservation" class="btn btn-gold btn-nav-cta">Book A Table</a>
+                <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+        <nav class="mobile-nav-menu">
+            <a href="#home" class="mobile-nav-link">Home</a>
+            <a href="#about" class="mobile-nav-link">About Us</a>
+            <a href="#menu" class="mobile-nav-link">Signature Dishes</a>
+            <a href="#experience" class="mobile-nav-link">Reviews</a>
+            <a href="#gallery" class="mobile-nav-link">Gallery</a>
+            <a href="#reservation" class="mobile-nav-link">Reserve Table</a>
+            <a href="#location" class="mobile-nav-link">Find Us</a>
+            <a href="#reservation" class="btn btn-gold btn-block margin-top-md">Book A Table</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- 1. Hero Section -->
+        <section id="home" class="hero-section" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(11, 11, 12, 1)), url('{{ url_for('static', filename='images/hero_biryani.png') }}');">
+            <div class="container hero-content">
+                <div class="hero-text-block">
+                    <span class="hero-badge reveal-item">Authentic Andhra Cuisine</span>
+                    <h1 class="hero-title reveal-item">Experience the Authentic Taste of <br><span class="gradient-text">Andhra Kunda Biryani</span></h1>
+                    <p class="hero-description reveal-item">Slow-cooked in clay pots over wood-fire dum to seal in the true mineral essence, aromatic spices, and traditional heritage of Andhra culinary craft.</p>
+                    <div class="hero-buttons reveal-item">
+                        <a href="#menu" class="btn btn-gold">View Menu</a>
+                        <a href="#reservation" class="btn btn-outline">Reserve a Table</a>
+                        <button class="btn btn-orange" id="order-online-btn">Order Online</button>
+                    </div>
+                </div>
+                <div class="hero-scroll-indicator">
+                    <span class="scroll-text">Scroll Down</span>
+                    <div class="scroll-arrow"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Us Section -->
+        <section id="about" class="about-section section-padding">
+            <div class="container grid-2-col">
+                <div class="about-image-wrapper reveal-item" style="background-image: url('{{ url_for('static', filename='images/restaurant_interior.png') }}');">
+                    <div class="experience-badge-accent">
+                        <span class="badge-num">100%</span>
+                        <span class="badge-lbl">Clay Pot Dum Cooked</span>
+                    </div>
+                </div>
+                <div class="about-text-block reveal-item">
+                    <span class="section-tag gold-text">Our Legacy</span>
+                    <h2 class="section-title">The Art of Traditional Kunda Preparations</h2>
+                    <p class="section-desc">At Naidu Gari Kunda Biryani, we revive the age-old cooking techniques of rural Andhra. Our chefs use genuine, handcrafted red clay pots (Kunda) to slow-cook spiced meats and premium basmati rice.</p>
+                    <p class="section-desc">Cooking in clay pots allows slow, steady heat transfer and steam circulation, which naturally tenderizes the meat while infusing it with an earthy, mineral richness that metal utensils can never match. Combined with our signature secret spice blends, each bite is a journey back to Andhra's traditional kitchen tables.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                            <h4>Wood Fire Dum</h4>
+                            <p>Authentic slow-cooking technique for deep flavor saturation.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+                            <h4>Natural Clay Minerals</h4>
+                            <p>Traditional Kunda pot absorbs impurities and retains natural juices.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+                            <h4>Family Atmosphere</h4>
+                            <p>Warm, spacious, premium interiors designed for celebrating together.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Signature Dishes Section -->
+        <section id="menu" class="menu-section section-padding bg-darker">
+            <div class="container">
+                <div class="section-header text-center reveal-item">
+                    <span class="section-tag orange-text">Taste the Masterpieces</span>
+                    <h2 class="section-title">Our Signature Dishes</h2>
+                    <p class="section-subtitle">Exquisite recipes handcrafted with secret spices, premium ingredients, and authentic cooking styles.</p>
+                    
+                    <!-- Menu Filter Controls -->
+                    <div class="menu-filters">
+                        <button class="filter-btn active" data-filter="all">All Dishes</button>
+                        <button class="filter-btn" data-filter="biryani">Kunda Biryani</button>
+                        <button class="filter-btn" data-filter="starters">Starters</button>
+                        <button class="filter-btn" data-filter="combos">Royal Combos</button>
+                        <button class="filter-btn" data-filter="soups">Soups</button>
+                    </div>
+                </div>
+
+                <div class="menu-grid reveal-item">
+                    {% for dish in dishes %}
+                    <div class="menu-card" data-category="{{ dish.category }}">
+                        <div class="menu-card-img-wrapper">
+                            <img src="{{ url_for('static', filename='images/' ~ dish.image) }}" alt="{{ dish.name }}" class="menu-card-img" loading="lazy">
+                            <div class="menu-card-badge">{{ dish.tag }}</div>
+                            <div class="menu-card-overlay">
+                                <button class="btn btn-gold btn-sm view-details" data-id="{{ dish.id }}">Quick View</button>
+                            </div>
+                        </div>
+                        <div class="menu-card-content">
+                            <div class="menu-card-header">
+                                <h3 class="menu-card-title">{{ dish.name }}</h3>
+                                <span class="menu-card-price">₹{{ dish.price }}</span>
+                            </div>
+                            <p class="menu-card-desc">{{ dish.description }}</p>
+                            <div class="menu-card-meta">
+                                <div class="menu-card-rating">
+                                    <i class="fa-solid fa-star gold-text"></i>
+                                    <span>{{ dish.rating }}</span>
+                                </div>
+                                <div class="menu-card-spicy">
+                                    <span class="spicy-lbl">Spiced:</span>
+                                    <span class="spicy-flames">
+                                        {% for i in range(3) %}
+                                        <i class="fa-solid fa-fire {% if i < dish.spicy %}active-flame{% else %}inactive-flame{% endif %}"></i>
+                                        {% endfor %}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Customer Experience Section -->
+        <section id="experience" class="experience-section section-padding">
+            <div class="container">
+                <div class="stats-row reveal-item">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-star-half-stroke"></i></div>
+                        <h3 class="stat-number">4.5</h3>
+                        <p class="stat-label">Google Rating</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-comment-dots"></i></div>
+                        <h3 class="stat-number" data-target="13000">13,000+</h3>
+                        <p class="stat-label">Customer Reviews</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+                        <h3 class="stat-number">Thousands</h3>
+                        <p class="stat-label">Happy Diners</p>
+                    </div>
+                </div>
+
+                <div class="testimonials-container reveal-item">
+                    <span class="section-tag gold-text text-center display-block">Diner Stories</span>
+                    <h2 class="section-title text-center">Loved by Biryani Enthusiasts</h2>
+                    
+                    <div class="testimonial-slider-wrapper">
+                        <div class="testimonial-slider" id="testimonial-slider">
+                            {% for testimonial in testimonials %}
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    {% for i in range(testimonial.rating) %}
+                                    <i class="fa-solid fa-star"></i>
+                                    {% endfor %}
+                                </div>
+                                <p class="testimonial-text">"{{ testimonial.text }}"</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar"><i class="fa-solid fa-user-circle"></i></div>
+                                    <div class="author-info">
+                                        <h4 class="author-name">{{ testimonial.author }}</h4>
+                                        <span class="author-role">{{ testimonial.role }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="slider-controls">
+                            <button class="slider-arrow prev" id="slider-prev" aria-label="Previous Testimonial"><i class="fa-solid fa-arrow-left"></i></button>
+                            <div class="slider-dots" id="slider-dots"></div>
+                            <button class="slider-arrow next" id="slider-next" aria-label="Next Testimonial"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Gallery Section -->
+        <section id="gallery" class="gallery-section section-padding bg-darker">
+            <div class="container">
+                <div class="section-header text-center reveal-item">
+                    <span class="section-tag orange-text">Visual Feast</span>
+                    <h2 class="section-title">Glimpses of Naidu Gari</h2>
+                    <p class="section-subtitle">A photogenic journey into our clay pot kitchens, warm premium tables, and culinary details.</p>
+                </div>
+
+                <div class="gallery-grid reveal-item">
+                    <!-- Gallery Item 1 -->
+                    <div class="gallery-item" data-src="{{ url_for('static', filename='images/hero_biryani.png') }}" data-title="Steaming Hot Kunda Biryani">
+                        <img src="{{ url_for('static', filename='images/hero_biryani.png') }}" alt="Kunda Biryani prep" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i class="fa-solid fa-expand"></i>
+                                <h4>Kunda Biryani</h4>
+                                <p>Steaming Hot Clay Pot Prep</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 2 -->
+                    <div class="gallery-item" data-src="{{ url_for('static', filename='images/bahubali_thali.png') }}" data-title="Grand Bahubali Thali">
+                        <img src="{{ url_for('static', filename='images/bahubali_thali.png') }}" alt="Bahubali Thali" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i class="fa-solid fa-expand"></i>
+                                <h4>Bahubali Thali</h4>
+                                <p>The Royal Feast Spread</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 3 -->
+                    <div class="gallery-item" data-src="{{ url_for('static', filename='images/chicken_dum_biryani.png') }}" data-title="Classic Chicken Dum Biryani">
+                        <img src="{{ url_for('static', filename='images/chicken_dum_biryani.png') }}" alt="Chicken Dum Biryani" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i class="fa-solid fa-expand"></i>
+                                <h4>Chicken Dum Biryani</h4>
+                                <p>Slow cooked fragrant grains</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 4 -->
+                    <div class="gallery-item" data-src="{{ url_for('static', filename='images/chicken_pot_biryani.png') }}" data-title="Chicken Pot Biryani">
+                        <img src="{{ url_for('static', filename='images/chicken_pot_biryani.png') }}" alt="Chicken Pot Biryani" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i class="fa-solid fa-expand"></i>
+                                <h4>Chicken Pot Biryani</h4>
+                                <p>Traditional pot preparation</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 5 -->
+                    <div class="gallery-item" data-src="{{ url_for('static', filename='images/chicken_555.png') }}" data-title="Andhra Chicken 555 Starter">
+                        <img src="{{ url_for('static', filename='images/chicken_555.png') }}" alt="Chicken 555 Starter" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i class="fa-solid fa-expand"></i>
+                                <h4>Chicken 555</h4>
+                                <p>Spicy Andhra deep fried strips</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 6 -->
+                    <div class="gallery-item" data-src="{{ url_for('static', filename='images/restaurant_interior.png') }}" data-title="Premium Dining Interiors">
+                        <img src="{{ url_for('static', filename='images/restaurant_interior.png') }}" alt="Restaurant Interior" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <i class="fa-solid fa-expand"></i>
+                                <h4>Dining Atmosphere</h4>
+                                <p>Premium family ambiance in Kukatpally</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Reservation Section -->
+        <section id="reservation" class="reservation-section section-padding">
+            <div class="container grid-2-col">
+                <div class="reservation-info-block reveal-item">
+                    <span class="section-tag gold-text">Table Booking</span>
+                    <h2 class="section-title">Reserve Your Traditional Culinary Experience</h2>
+                    <p class="section-desc text-light">Avoid long queues and guarantee your steaming Kunda Biryani. Secure a dining table for your family gathering, corporate dinner, or friendly get-together.</p>
+                    
+                    <div class="booking-details-list">
+                        <div class="bd-item">
+                            <i class="fa-solid fa-clock gold-text"></i>
+                            <div>
+                                <h5>Operating Hours</h5>
+                                <p>11:30 AM - 11:00 PM (Everyday)</p>
+                            </div>
+                        </div>
+                        <div class="bd-item">
+                            <i class="fa-solid fa-phone gold-text"></i>
+                            <div>
+                                <h5>Call to Book Instantly</h5>
+                                <p>{{ phone_number }}</p>
+                            </div>
+                        </div>
+                        <div class="bd-item">
+                            <i class="fa-solid fa-info-circle gold-text"></i>
+                            <div>
+                                <h5>Important Information</h5>
+                                <p>Reservations are held for up to 15 minutes after the booked time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reservation-card reveal-item">
+                    <h3 class="res-card-title">Book A Table</h3>
+                    <form id="reservation-form" class="reservation-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="name" name="name" placeholder="Enter full name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit number" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row grid-2-col-sm">
+                            <div class="form-group">
+                                <label for="date">Select Date</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                    <input type="date" id="date" name="date" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Select Time</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-clock"></i>
+                                    <input type="time" id="time" name="time" min="11:30" max="22:30" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-users"></i>
+                                <select id="guests" name="guests" required>
+                                    <option value="" disabled selected>Select number of guests</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                    <option value="7">7 Guests</option>
+                                    <option value="8">8+ Guests</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-gold btn-block" id="btn-submit-booking">
+                            <span class="btn-text">Confirm Reservation</span>
+                            <span class="btn-spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Location Section -->
+        <section id="location" class="location-section section-padding bg-darker">
+            <div class="container grid-2-col">
+                <div class="location-text reveal-item">
+                    <span class="section-tag orange-text">Location & Direction</span>
+                    <h2 class="section-title">Visit Us in Kukatpally</h2>
+                    <p class="section-desc">Conveniently situated in the bustling heart of Kukatpally Housing Board Colony, directly on the Hitech City Road. We are situated on the 1st floor of the BSR Belleza complex, directly above HDFC Bank, making us easily accessible from JNTU, Hitech City, and Miyapur.</p>
+                    
+                    <div class="location-details">
+                        <div class="ld-card">
+                            <i class="fa-solid fa-map-location-dot gold-text"></i>
+                            <div>
+                                <h4>Full Address</h4>
+                                <p>{{ restaurant_location }}</p>
+                            </div>
+                        </div>
+                        <div class="ld-card">
+                            <i class="fa-solid fa-phone-volume gold-text"></i>
+                            <div>
+                                <h4>Phone Support</h4>
+                                <p>{{ phone_number }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-wrapper reveal-item">
+                    <!-- Google Map Embed API -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1m3!1d3805.3014167389146!2d78.38601677516629!3d17.502808783404746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9177f154be5f%3A0xe9f7836d5b0d0c32!2sNaidu%20Kunda%20Biryani%20-%20KPHB!5e0!3m2!1sen!2sin!4v1686411545642!5m2!1sen!2sin" 
+                        class="map-frame" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Google Map location of Naidu Kunda Biryani - KPHB">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Contact (Quick CTA Action Bar) -->
+        <section class="contact-cta-section section-padding">
+            <div class="container text-center reveal-item">
+                <h2 class="section-title">Ready to Experience Andhra Flavors?</h2>
+                <p class="section-desc max-width-md">Connect with us immediately for home deliveries, direct table confirmations, or driving instructions.</p>
+                <div class="contact-cta-buttons">
+                    <a href="https://wa.me/919426232828?text=Hello%20Naidu%20Gari%20Kunda%20Biryani%20KPHB%2C%20I'd%20like%20to%20order%20some%20biryani!" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                    <a href="tel:09426232828" class="btn btn-call">
+                        <i class="fa-solid fa-phone"></i> Call Now
+                    </a>
+                    <a href="https://maps.google.com/?q=Naidu+Kunda+Biryani+-+KPHB" class="btn btn-directions" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 9. Footer Section -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <h3 class="footer-logo"><span class="gold-text">Naidu Gari</span> <span class="orange-text">Kunda Biryani</span></h3>
+                <p class="footer-about">Bringing the legendary taste of Andhra clay pot culinary heritage directly to the food lovers of Hyderabad. Premium taste, elegant atmosphere, unforgettable experience.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col links-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#menu">Signature Dishes</a></li>
+                    <li><a href="#experience">Customer Reviews</a></li>
+                    <li><a href="#gallery">Photo Gallery</a></li>
+                    <li><a href="#reservation">Table Reservation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col hours-col">
+                <h4>Business Hours</h4>
+                <ul>
+                    <li><span class="day">Monday - Sunday</span> <span class="time">11:30 AM - 11:00 PM</span></li>
+                    <li><span class="day">Home Delivery</span> <span class="time">11:30 AM - 10:45 PM</span></li>
+                    <li><span class="day">Dine-In last order</span> <span class="time">10:30 PM</span></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>Reach Us</h4>
+                <p class="address"><i class="fa-solid fa-map-marker-alt"></i> {{ restaurant_location }}</p>
+                <p class="phone"><i class="fa-solid fa-phone"></i> {{ phone_number }}</p>
+                <p class="email"><i class="fa-solid fa-envelope"></i> contact@naidukundabiryani-kphb.com</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 Naidu Gari Kunda Biryani (KPHB). All Rights Reserved.</p>
+                <p>Designed for Authentic Andhra Dining Lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">&#10094;</button>
+        <div class="lightbox-content-wrapper">
+            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            <h4 class="lightbox-title" id="lightbox-title">Image Title</h4>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">&#10095;</button>
+    </div>
+
+    <!-- Order Online Modal -->
+    <div class="modal-overlay" id="order-modal">
+        <div class="order-modal-card">
+            <span class="modal-close" id="order-modal-close">&times;</span>
+            <div class="modal-header">
+                <i class="fa-solid fa-utensils gold-text"></i>
+                <h3>Order Online Delicious Kunda Biryani</h3>
+                <p>Get authentic Andhra flavors delivered hot and fresh directly to your doorstep!</p>
+            </div>
+            <div class="order-partners">
+                <a href="https://www.zomato.com/hyderabad/naidu-kunda-biryani-kukatpally" target="_blank" rel="noopener" class="partner-card zomato">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Zomato_Logo.svg" alt="Zomato" class="partner-logo" onerror="this.src='https://placehold.co/150x50/CB202D/FFFFFF?text=Zomato'">
+                    <span>Order via Zomato</span>
+                    <i class="fa-solid fa-angle-right"></i>
+                </a>
+                <a href="https://www.swiggy.com/restaurants/naidu-kunda-biryani-kphb-colony-kukatpally-hyderabad-42456" target="_blank" rel="noopener" class="partner-card swiggy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Swiggy_logo.svg" alt="Swiggy" class="partner-logo" onerror="this.src='https://placehold.co/150x50/FC8019/FFFFFF?text=Swiggy'">
+                    <span>Order via Swiggy</span>
+                    <i class="fa-solid fa-angle-right"></i>
+                </a>
+                <a href="https://wa.me/919426232828?text=Hello%20Naidu%20Gari%20Kunda%20Biryani!%20I%20would%20like%20to%20place%20a%20direct%20delivery%20order." target="_blank" rel="noopener" class="partner-card whatsapp-direct">
+                    <div class="partner-whatsapp-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div>
+                        <strong>Direct WhatsApp Delivery</strong>
+                        <p>Enjoy free home delivery within 2km radius.</p>
+                    </div>
+                    <i class="fa-solid fa-angle-right"></i>
+                </a>
+            </div>
+            <div class="modal-footer">
+                <p><i class="fa-solid fa-shield-halved"></i> All orders are packed in hygienic, sealed containers to retain clay pot aroma.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Popup Modal -->
+    <div class="modal-overlay" id="status-modal">
+        <div class="status-modal-card">
+            <span class="modal-close" id="status-modal-close">&times;</span>
+            <div class="status-modal-content text-center">
+                <div class="status-icon" id="status-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 id="status-title">Reservation Success</h3>
+                <p id="status-message">Your table booking has been confirmed.</p>
+                <div class="booking-summary-box" id="booking-summary-box">
+                    <div class="summary-line"><span>Booking ID:</span> <strong id="sum-id">-</strong></div>
+                    <div class="summary-line"><span>Diner Name:</span> <strong id="sum-name">-</strong></div>
+                    <div class="summary-line"><span>Date & Time:</span> <strong id="sum-datetime">-</strong></div>
+                    <div class="summary-line"><span>Guests:</span> <strong id="sum-guests">-</strong></div>
+                </div>
+                <button class="btn btn-gold margin-top-md" id="status-ok-btn">Great, See You there!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dish Quick View Modal -->
+    <div class="modal-overlay" id="dish-modal">
+        <div class="dish-modal-card">
+            <span class="modal-close" id="dish-modal-close">&times;</span>
+            <div class="dish-detail-grid" id="dish-detail-content">
+                <!-- Dynamically populated via Javascript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll To Top Button -->
+    <button class="scroll-to-top" id="scroll-to-top" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
